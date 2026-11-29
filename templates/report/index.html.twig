@@ -1,0 +1,1 @@
+{% extends 'base.html.twig' %}{% block body %}<div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><h1>Livros por autor</h1><a class="btn btn-primary" href="{{ path('report_pdf') }}">Baixar PDF</a></div><p>Um livro com vários autores aparece uma vez em cada grupo.</p>{% include 'report/table.html.twig' %}{% endblock %}
