@@ -6,3 +6,5 @@
 /var/
 /public/build/
 /.phpunit.cache/
+/.idea/
+/config/reference.php
