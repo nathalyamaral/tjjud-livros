@@ -1,0 +1,15 @@
+{
+  "name": "tjjud-livros",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild assets/app.js --bundle --minify --outdir=public/build"
+  },
+  "dependencies": {
+    "@hotwired/stimulus": "3.2.2",
+    "bootstrap": "5.3.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
