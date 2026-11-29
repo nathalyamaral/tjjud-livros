@@ -25,7 +25,7 @@ final class BookController extends AbstractController
         if ($request->isMethod('POST')) {
             $submitted = $request->request->all();
             if (!$this->isCsrfTokenValid('book_save_'.($id ?? 'new'), is_string($submitted['_token'] ?? null) ? $submitted['_token'] : null)) { throw $this->createAccessDeniedException('Token CSRF inválido.'); }
-            // Valores inesperados não são enviados ao Twig como arrays em campos de texto.
+
             $data = [];
             foreach (['titulo','editora','edicao','ano','valor'] as $field) { $data[$field] = is_string($submitted[$field] ?? null) ? $submitted[$field] : ''; }
             foreach (['autores','assuntos'] as $field) { $data[$field] = is_array($submitted[$field] ?? null) ? array_filter($submitted[$field], 'is_scalar') : []; }

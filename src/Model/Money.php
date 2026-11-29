@@ -3,7 +3,6 @@ declare(strict_types=1);
 namespace App\Model;
 final class Money
 {
-    // Nenhum cálculo em float: centavos preservados como string decimal.
     public static function fromBrazilian(string $value): string
     {
         $value = trim($value);

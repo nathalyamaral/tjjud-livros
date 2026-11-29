@@ -31,7 +31,6 @@ final class BookRepository
             if ($id === null) {
                 $id = (int)$db->fetchOne('INSERT INTO "Livro" ("Titulo","Editora","Edicao","AnoPublicacao","Valor") VALUES (?,?,?,?,?) RETURNING "Codl"', $values);
             } else {
-                // UPDATE mantém bloqueio da linha até o fim da transação.
                 if (!$db->executeStatement('UPDATE "Livro" SET "Titulo"=?,"Editora"=?,"Edicao"=?,"AnoPublicacao"=?,"Valor"=? WHERE "Codl"=?', [...$values,$id])) {
                     throw new RecordNotFound('Livro não encontrado.');
                 }

@@ -9,7 +9,6 @@ final class CatalogRepository
     public function __construct(private Connection $db) {}
     private function select(CatalogType $type): string
     {
-        // Identificadores provêm exclusivamente do enum; entradas são parâmetros.
         return sprintf('SELECT "%s" AS id, "%s" AS nome FROM "%s"', $type->idColumn(), $type->nameColumn(), $type->table());
     }
     public function all(CatalogType $type): array

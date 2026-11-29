@@ -7,7 +7,6 @@ app.register('confirm', class extends Controller {
 app.register('money', class extends Controller {
   format() {
     const raw = this.element.value.trim();
-    // Não modifica entradas inválidas: o servidor informa o erro.
     if (!/^\d{1,10}(,\d{1,2})?$/.test(raw)) return;
     const [whole, cents = ''] = raw.split(',');
     this.element.value = whole.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + cents.padEnd(2, '0');
