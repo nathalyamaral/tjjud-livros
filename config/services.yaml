@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+  App\Controller\:
+    resource: '../src/Controller/'
+    tags: ['controller.service_arguments']
+  App\Repository\:
+    resource: '../src/Repository/'
+  App\Service\:
+    resource: '../src/Service/'
