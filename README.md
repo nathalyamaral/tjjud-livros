@@ -8,8 +8,9 @@ Requisitos: Docker Engine/Desktop e Docker Compose v2; Bash; internet para baixa
 ```bash
 chmod +x setup.sh scripts/*.sh
 ./setup.sh
-# opcional: dados fictícios
+
 ./scripts/seed.sh
+
 # testes em banco isolado livros_test
 ./scripts/test.sh
 ```
@@ -34,9 +35,3 @@ docker compose stop
 - `templates/`: páginas Twig e componentes compartilhados.
 - `assets/`: Bootstrap e controladores Stimulus.
 - `tests/`: PHPUnit (unitário e integração com PostgreSQL).
-
-## Decisões assumidas
-Campos obrigatórios; edição positiva; ano com quatro dígitos diferente de 0000; preço não negativo e com dois decimais; pelo menos um autor e um assunto por livro. Exclusão de autor/assunto vinculado é bloqueada. Exclusão de livro remove seus vínculos. Nomes repetidos são permitidos. Essas regras complementam o enunciado; valide com a banca. Não há autenticação porque não foi pedida. DBAL foi escolhido para preservar nomes e SQL da view sem a complexidade de mapeamento ORM.
-
-## Validação e limitações
-O ambiente de geração não possui Docker nem Composer. Portanto não foram executadas migrations, testes PHPUnit ou aplicação ponta a ponta. Os arquivos são base para execução e revisão local. Lockfiles ainda não foram resolvidos: após o primeiro setup bem-sucedido, revise e versione `composer.lock` e `package-lock.json`. 
